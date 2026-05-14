@@ -1,0 +1,63 @@
+---
+import Hero from '../components/Hero.astro';
+import Layout from '../layouts/Layout.astro';
+
+const benefits = [
+	'Todo más claro desde el primer día.',
+	'Menos tareas manuales y menos errores.',
+	'Una base lista para escalar con tu negocio.',
+];
+---
+
+<Layout>
+	<main>
+		<Hero />
+
+		<section id="beneficios" class="border-t border-slate-800 bg-slate-950/80">
+			<div class="mx-auto max-w-6xl px-6 py-20 sm:px-10 lg:px-12">
+				<div class="max-w-2xl">
+					<p class="text-sm font-semibold uppercase tracking-[0.2em] text-sky-300">
+						Beneficios
+					</p>
+					<h2 class="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+						Lo mínimo que necesitás para empezar bien.
+					</h2>
+				</div>
+
+				<div class="mt-10 grid gap-4 md:grid-cols-3">
+					{
+						benefits.map((benefit) => (
+							<article class="rounded-3xl border border-slate-800 bg-slate-900/70 p-6">
+								<p class="text-lg font-medium text-slate-100">{benefit}</p>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="border-t border-slate-800 bg-slate-900">
+			<div class="mx-auto max-w-4xl px-6 py-20 text-center sm:px-10 lg:px-12">
+				<h2 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+					Empezá con Flexnube.
+				</h2>
+				<p class="mt-4 text-lg text-slate-300">
+					Una landing simple hoy. Una plataforma sólida mañana.
+				</p>
+				<a
+					href="mailto:hola@flexnube.com"
+					class="mt-8 inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-base font-semibold text-slate-950 transition hover:bg-slate-200"
+				>
+					Hablemos
+				</a>
+			</div>
+		</section>
+	</main>
+
+	<footer class="border-t border-slate-800 bg-slate-950">
+		<div class="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-sm text-slate-400 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-12">
+			<p>© {new Date().getFullYear()} Flexnube. Todos los derechos reservados.</p>
+			<p>Antes Flexora. Ahora una marca más clara para crecer.</p>
+		</div>
+	</footer>
+</Layout>

@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Flexnube | Gestión simple para tu negocio',
+	description = 'Flexnube te ayuda a ordenar ventas, clientes y operaciones desde un solo lugar.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+	</head>
+	<body class="bg-slate-950 text-slate-100 antialiased">
+		<slot />
+	</body>
+</html>
